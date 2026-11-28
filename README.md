@@ -172,7 +172,7 @@ For different parts from MMDetection, we have also prepared user guides and adva
 - [15 minutes object detection](docs/en/get_started/15_minutes_object_detection.md)
 - [15 minutes rotated object detection](docs/en/get_started/15_minutes_rotated_object_detection.md)
 - [15 minutes instance segmentation](docs/en/get_started/15_minutes_instance_segmentation.md)
-- [Resources summary](docs/en/get_started/article.md)
+- [Resources summary (Chinese)](docs/zh_cn/get_started/article.md)
 
 </details>
 
@@ -199,7 +199,7 @@ For different parts from MMDetection, we have also prepared user guides and adva
 <summary>Common Usage</summary>
 
 - [Resume training](docs/en/common_usage/resume_training.md)
-- [Enabling and disabling SyncBatchNorm](docs/en/common_usage/syncbn.md)
+- [Enabling and disabling SyncBatchNorm](docs/en/common_usage/set_syncbn.md)
 - [Enabling AMP](docs/en/common_usage/amp_training.md)
 - [Multi-scale training and testing](docs/en/common_usage/ms_training_testing.md)
 - [TTA Related Notes](docs/en/common_usage/tta.md)
