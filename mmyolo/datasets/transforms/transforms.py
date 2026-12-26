@@ -800,8 +800,8 @@ class YOLOv5RandomAffine(BaseTransform):
                 gt_masks = results['gt_masks']
 
                 gt_masks_resample = self.resample_masks(gt_masks)
-                gt_masks = self.warp_mask(gt_masks_resample, warp_matrix,
-                                          img_h, img_w)
+                gt_masks = self.warp_mask(
+                    gt_masks_resample, warp_matrix, img_w=img_w, img_h=img_h)
 
                 # refine bboxes by masks
                 bboxes = self.segment2box(gt_masks, height, width)
