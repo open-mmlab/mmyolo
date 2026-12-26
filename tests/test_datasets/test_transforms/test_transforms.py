@@ -361,6 +361,24 @@ class TestYOLOv5RandomAffine(unittest.TestCase):
         self.assertTrue(results['gt_bboxes'].dtype == torch.float32)
         self.assertTrue(results['gt_ignore_flags'].dtype == bool)
 
+    def test_mask_shape_without_clipping(self):
+        results = copy.deepcopy(self.results)
+        polygons = [[np.array([x1, y1, x2, y1, x2, y2, x1, y2])]
+                    for x1, y1, x2, y2 in results['gt_bboxes']]
+        results['gt_masks'] = PolygonMasks(polygons, 224, 224)
+        transform = YOLOv5RandomAffine(
+            max_rotate_degree=0,
+            max_translate_ratio=0,
+            scaling_ratio_range=(1., 1.),
+            max_shear_degree=0,
+            border=(16, 0),
+            bbox_clip_border=False)
+        output = transform(results)
+        masks = output['gt_masks']
+        self.assertEqual(len(masks), 3)
+        self.assertEqual(output['img'].shape[:2], (224, 256))
+        self.assertEqual((masks.height, masks.width), output['img'].shape[:2])
+
 
 class TestPPYOLOERandomCrop(unittest.TestCase):
 
