@@ -98,7 +98,7 @@ Loss 计算过程包括 2 个部分： 正负样本分配策略和 Loss 计算�
 TaskAlignedAssigner 的匹配策略简单总结为： 根据分类与回归的分数加权的分数选择正样本。
 
 ```{math}
-t=s^\alpha+u^\beta
+t=s^\alpha \times u^\beta
 ```
 
 `s` 是标注类别对应的预测分值，`u` 是预测框和 gt 框的 iou，两者相乘就可以衡量对齐程度。
