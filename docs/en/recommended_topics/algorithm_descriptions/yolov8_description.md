@@ -100,7 +100,7 @@ The majority of contemporary detectors employ dynamic sample assignment strategi
 The matching strategy of TaskAlignedAssigner can be summarized as follows: positive samples are selected based on the weighted scores of classification and regression.
 
 ```{math}
-t=s^\alpha+u^\beta
+t=s^\alpha \times u^\beta
 ```
 
 `s` is the prediction score corresponding to the ground truth category, `u` is the IoU of the prediction bounding box and the gt bounding box.
